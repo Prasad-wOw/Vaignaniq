@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reading Realm — The Calm, Fast, Hand-Crafted Document Reader</title>
+  <meta name="description" content="Read PDF, EPUB, DOCX, and PPTX with blazing MuPDF rendering, natural Book View, Chrome-style tabs, Material You themes, and a Looseleaf Annotations notebook." />
+  <link rel="icon" href="./assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Subtle floating desk doodles -->
+  <svg class="desk-doodle doodle-1" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <path d="M22 44V18C22 10 38 10 38 18V46C38 52 28 52 28 46V24" stroke="#2a2420" stroke-width="3.2" stroke-linecap="round"/>
+  </svg>
+  <svg class="desk-doodle doodle-2" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <path d="M14 50L22 26L46 10L54 18L38 42L14 50Z" stroke="#2a2420" stroke-width="3" stroke-linejoin="round" fill="#f8dc4c"/>
+    <path d="M40 16L48 24" stroke="#2a2420" stroke-width="2.5"/>
+  </svg>
+  <svg class="desk-doodle doodle-3" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <path d="M32 6L38 24L56 30L38 36L32 54L26 36L8 30L26 24L32 6Z" stroke="#2a2420" stroke-width="2.6" fill="#fbf6e9"/>
+  </svg>
+
+  <!-- Sticky Paper Header -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#">
+        <img src="./assets/icon-128.png" alt="Reading Realm logo" />
+        <span class="brand-name">Reading Realm</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">9 Highlights</a>
+        <a href="#spotlights">In Action</a>
+        <a href="#downloads">Download</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <div class="nav-cta">
+        <a
+          class="nav-yt-btn"
+          id="nav-yt-link"
+          href="#showcase"
+          title="Watch Reading Realm Walkthrough on YouTube"
+          aria-label="Watch walkthrough video"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+          </svg>
+        </a>
+        <a class="btn btn-primary btn-sm" href="#downloads">Download</a>
+      </div>
+    </div>
+    <div class="nav-progress" id="nav-progress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- Hero Order-Pad Sheet -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="sheet hero-sheet reveal is-visible">
+          <div class="binder-clip" aria-hidden="true">
+            <svg viewBox="0 0 88 46" fill="none">
+              <path d="M31 19C26 5 35 2 44 2C53 2 62 5 57 19" stroke="#4a4640" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M35 20C32 9 38 7 44 7C50 7 56 9 53 20" stroke="#8e887f" stroke-width="1.6" stroke-linecap="round"/>
+              <rect x="12" y="18" width="64" height="25" rx="4" fill="#262320" stroke="#141210" stroke-width="2"/>
+              <path d="M14 40H74" stroke="#110f0d" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Floating miniature polaroid peeks framing the hero -->
+          <div class="hero-peek hero-peek-left" aria-hidden="true">
+            <span class="tape is-pink"></span>
+            <img src="./assets/shot-book-view.jpg" alt="" />
+            <span>Real page turns</span>
+          </div>
+          <div class="hero-peek hero-peek-right" aria-hidden="true">
+            <span class="tape is-blue"></span>
+            <img src="./assets/shot-annotations.png" alt="" />
+            <span>Looseleaf notes</span>
+          </div>
+
+          <!-- Floating keyword stickers around the hero -->
+          <div class="hero-float-layer" aria-hidden="true">
+            <span class="kw-chip p kw-1">PDF</span>
+            <span class="kw-chip g kw-2">EPUB</span>
+            <span class="kw-chip b kw-3">DOCX</span>
+            <span class="kw-chip o kw-4">PPT</span>
+            <span class="kw-chip y kw-5">Speed</span>
+            <span class="kw-chip l kw-6">Book View</span>
+            <span class="kw-chip g kw-7">Wooden Shelves</span>
+            <span class="kw-chip y kw-8">Highlights</span>
+            <span class="kw-chip b kw-9">Annotations</span>
+            <span class="kw-chip p kw-10">Natural</span>
+            <span class="kw-chip o kw-11">Lightweight</span>
+            <span class="kw-chip l kw-12">Define</span>
+          </div>
+
+          <span class="kicker">READING REALM · PDF · EPUB · DOCX · PPTX</span>
+
+          <div class="hero-icon-wrap">
+            <img class="hero-icon" src="./assets/icon-512.png" alt="Reading Realm globe-book icon" />
+          </div>
+
+          <h1>
+            Your reading experience,<br />
+            <span class="hi yellow is-drawn">Re-Defined.</span>
+          </h1>
+          <svg class="hero-scribble-line" viewBox="0 0 360 18" fill="none" aria-hidden="true">
+            <path d="M6 12C82 4 190 15 354 6" stroke="#df6b3c" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+
+          <p class="hero-sub">
+            Open giant PDFs, EPUBs, Word docs, and PowerPoint slides at native speed. Turn pages like a real hardcover, organize wooden shelves, and collect every highlight inside a <span class="hi mint is-drawn">cozy Looseleaf notebook</span>.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#downloads">Download Reading Realm Free →</a>
+            <a class="btn btn-ghost" href="#features">See all 9 highlights</a>
+          </div>
+
+          <div class="hero-stamps">
+            <span class="stamp">✓ 7 active days Pro free</span>
+            <span class="stamp">✓ 100% local-first &amp; ad-free</span>
+            <span class="stamp">✓ Tiny Tauri desktop app</span>
+          </div>
+
+          <!-- Index-Divider Screenshot Showcase (6 tabs incl. Walkthrough) -->
+          <div class="showcase" id="showcase">
+            <div class="index-tabs" role="tablist" aria-label="Reading Realm screenshots">
+              <button type="button" role="tab" aria-selected="true" class="index-tab active" data-src="./assets/shot-library.png" data-alt="Reading Realm Favorite Bookshelves">
+                Favorite Bookshelves
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="index-tab" data-src="./assets/shot-book-view.jpg" data-alt="Reading Realm Book View page turn in action">
+                Book View
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="index-tab" data-src="./assets/shot-annotation-panel.jpg" data-alt="Reading Realm Annotation Panel with Highlight, Note, and Define">
+                Annotation Panel
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="index-tab" data-src="./assets/shot-reader.png" data-alt="Reading Realm Book Reader and Looseleaf Notes Panel">
+                Reader &amp; Notes
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="index-tab" data-src="./assets/shot-annotations.png" data-alt="Reading Realm Looseleaf Annotations Notebook">
+                Annotations Notebook
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="index-tab" data-walkthrough="true" id="tab-walkthrough">
+                ▶ Walkthrough
+              </button>
+            </div>
+            <div class="shot-frame">
+              <div class="shot-frame-inner">
+                <img id="stage-img" src="./assets/shot-library.png" alt="Reading Realm Favorite Bookshelves" />
+                <div id="walkthrough-panel" class="walkthrough-panel" aria-live="polite">
+                  <div class="walkthrough-placeholder">
+                    <div class="walkthrough-play" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5.5v13l11-6.5-11-6.5Z"/>
+                      </svg>
+                    </div>
+                    <h3>Walkthrough video coming right here</h3>
+                    <p>Set <code>YOUTUBE_WALKTHROUGH_URL</code> in <code>docs/index.html</code> to embed your Reading Realm YouTube walkthrough automatically.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Format Strip -->
+          <div class="format-strip">
+            <div class="fmt-row">
+              <span class="fmt-pill pdf">PDF</span>
+              <span class="fmt-pill epub">EPUB</span>
+              <span class="fmt-pill docx">DOCX</span>
+              <span class="fmt-pill pptx">PPTX</span>
+            </div>
+            <div class="strip-note">
+              <b>MuPDF WASM</b> speed · <b>Chrome</b> + <b>Windows</b> + <b>macOS</b> + <b>Linux</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 USPs on Matching Taped Ruled Index Cards -->
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">WHY READERS SWITCH</span>
+          <h2>Nine reasons it feels <span class="hi sky">effortless</span></h2>
+          <p>Built for students, researchers, and book lovers tired of slow viewers and scattered notes.</p>
+        </div>
+
+        <div class="usp-grid">
+          <article class="index-card reveal stagger-1" style="--tilt:-0.6deg;">
+            <span class="tape is-blue"></span>
+            <span class="sticky-flag amber"></span>
+            <div class="index-card-head">
+              <span class="card-num">01 · FORMATS</span>
+              <span class="card-emoji">📚</span>
+            </div>
+            <h3>Multiple Format Support</h3>
+            <p>Read <strong>PDF, EPUB, DOCX, and PPTX</strong> in one calm library. Slides and Word pages behave like crisp, smooth PDF pages.</p>
+          </article>
+
+          <article class="index-card reveal stagger-2" style="--tilt:0.5deg;">
+            <span class="tape"></span>
+            <span class="sticky-flag mint"></span>
+            <div class="index-card-head">
+              <span class="card-num">02 · SPEED</span>
+              <span class="card-emoji">⚡</span>
+            </div>
+            <h3>Fastest Rendering</h3>
+            <p><strong>MuPDF WebAssembly</strong> renders off the main thread—razor-sharp text, smooth cursor zoom, and instant tab switching.</p>
+          </article>
+
+          <article class="index-card reveal stagger-3" style="--tilt:-0.4deg;">
+            <span class="tape is-mint"></span>
+            <span class="sticky-flag sky"></span>
+            <div class="index-card-head">
+              <span class="card-num">03 · LAYOUTS</span>
+              <span class="card-emoji">🪟</span>
+            </div>
+            <h3>Natural Reading Views</h3>
+            <p>Switch cleanly between <strong>Scroll</strong>, <strong>Single Page</strong>, and <strong>2-Page Spread</strong> with fit-to-page, Zen mode, and saved progress.</p>
+          </article>
+
+          <article class="index-card reveal stagger-1" style="--tilt:0.6deg;">
+            <span class="tape is-pink"></span>
+            <span class="sticky-flag rose"></span>
+            <div class="index-card-head">
+              <span class="card-num">04 · IMMERSION</span>
+              <span class="card-emoji">📖</span>
+            </div>
+            <h3>Natural Book View</h3>
+            <p>Turn pages like a real hardcover with realistic two-page spreads, spine shading, optional cover page, and true full screen.</p>
+          </article>
+
+          <article class="index-card reveal stagger-2" style="--tilt:-0.5deg;">
+            <span class="tape is-tilt-r"></span>
+            <span class="sticky-flag amber"></span>
+            <div class="index-card-head">
+              <span class="card-num">05 · ONE PLACE</span>
+              <span class="card-emoji">🗂️</span>
+            </div>
+            <h3>Annotations Notebook</h3>
+            <p>Every highlight &amp; note gathers on ruled index cards—filter, copy, <strong>download light-mode PNG</strong>, or <strong>export as PDF</strong>.</p>
+          </article>
+
+          <article class="index-card reveal stagger-3" style="--tilt:0.4deg;">
+            <span class="tape"></span>
+            <span class="sticky-flag lavender"></span>
+            <div class="index-card-head">
+              <span class="card-num">06 · TOOLKIT</span>
+              <span class="card-emoji">✍️</span>
+            </div>
+            <h3>Complete Annotation Panel</h3>
+            <p>Color <strong>highlights</strong>, integrated <strong>notes</strong>, instant <strong>Define</strong> (Dictionary &amp; Encyclopedia), <strong>Quote export</strong>, <strong>Pen</strong> &amp; <strong>Text</strong> tools.</p>
+          </article>
+
+          <article class="index-card reveal stagger-1" style="--tilt:-0.5deg;">
+            <span class="tape is-blue"></span>
+            <span class="sticky-flag mint"></span>
+            <div class="index-card-head">
+              <span class="card-num">07 · TINY APP</span>
+              <span class="card-emoji">🪶</span>
+            </div>
+            <h3>Ultra-Light Tauri Build</h3>
+            <p>Powered by <strong>Rust &amp; Tauri</strong> for a super-small download size and gentle memory usage on Windows, macOS, and Linux.</p>
+          </article>
+
+          <article class="index-card reveal stagger-2" style="--tilt:0.6deg;">
+            <span class="tape is-mint"></span>
+            <span class="sticky-flag amber"></span>
+            <div class="index-card-head">
+              <span class="card-num">08 · FAMILIAR UX</span>
+              <span class="card-emoji">🎨</span>
+            </div>
+            <h3>Chrome Tabs &amp; Themes</h3>
+            <p>Drag tabs to reorder, <strong>pin tabs</strong>, drop onto another tab for <strong>Split View</strong>, press <strong>Ctrl+/</strong>, and enjoy Material You themes.</p>
+          </article>
+
+          <article class="index-card reveal stagger-3" style="--tilt:-0.4deg;">
+            <span class="tape is-pink"></span>
+            <span class="sticky-flag sky"></span>
+            <div class="index-card-head">
+              <span class="card-num">09 · LIBRARY</span>
+              <span class="card-emoji">🪵</span>
+            </div>
+            <h3>Favorite Bookshelves</h3>
+            <p>Arrange your reads on wooden shelves, link <strong>live local folders</strong> that auto-sync, and jump straight back into Recents.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 9 Features in Alternating Polaroid Spotlights -->
+    <section id="spotlights">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">EVERY FEATURE UP CLOSE</span>
+          <h2>See Reading Realm <span class="hi yellow">in action</span></h2>
+          <p>Real screenshots from the live desktop &amp; browser app—no mockups, no fluff.</p>
+        </div>
+
+        <div class="spotlights-stack">
+          <!-- 01 Formats -->
+          <div class="sheet sheet-white reveal">
+            <span class="tape is-blue"></span>
+            <div class="spotlight-grid">
+              <div class="spotlight-copy">
+                <span class="kicker">01 · MULTIPLE FORMATS</span>
+                <h2>PDF, EPUB, DOCX &amp; PPTX <span class="hi sky">in one room.</span></h2>
+                <p>No more juggling four different viewers for textbooks, novels, lecture slides, and Word papers. Every format opens seamlessly inside the same calm library.</p>
+                <ul class="checklist">
+                  <li>✅ <span>Slides and Word pages behave like crisp PDF pages</span></li>
+                  <li>✅ <span>Color-coded book icons right inside each open tab</span></li>
+                  <li>✅ <span>Filter your shelves by format, reading, or finished</span></li>
+                </ul>
+              </div>
+              <div class="spotlight-photo">
+                <span class="tape"></span>
+                <img src="./assets/shot-library.png" alt="Multiple format library in Reading Realm" />
+                <div class="polaroid-caption">Every file format, one unified shelf.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 Fastest Rendering -->
+          <div class="sheet sheet-white reveal">
+            <span class="tape is-mint"></span>
+            <div class="spotlight-grid is-reversed">
+              <div class="spotlight-copy">
+                <span class="kicker">02 · FASTEST RENDERING</span>
+                <h2>Blazing speed with <span class="hi mint">MuPDF WASM.</span></h2>
+                <p>Large textbooks and illustrated reports render off the main thread in milliseconds—keeping scrolling, zooming, and tab switching buttery smooth.</p>
+                <ul class="checklist">
+                  <li>✅ <span>Razor-sharp text at every zoom level</span></li>
+                  <li>✅ <span>Smooth cursor-centered zoom &amp; fit-to-page shortcut</span></li>
+                  <li>✅ <span>Instant switching across multiple open books</span></li>
+                </ul>
+              </div>
+              <div class="spotlight-photo">
+                <span class="tape is-blue"></span>
+                <img src="./assets/shot-reader.png" alt="Fast MuPDF rendering in Reading Realm reader view" />
+                <div class="polaroid-caption">Heavy PDFs feel feather-light.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 Natural Reading Views -->
+          <div class="sheet sheet-white reveal">
+            <span class="tape"></span>
+            <div class="spotlight-grid">
+              <div class="spotlight-copy">
+                <span class="kicker">03 · MULTIPLE READING VIEWS</span>
+                <h2>Read your way—<span class="hi yellow">scroll, page, or spread.</span></h2>
+                <p>Pick Scroll for rapid research, Single Page for focus, or 2-Page Spread for magazines and slide decks—with Zen Mode and saved reading positions.</p>
+                <ul class="checklist">
+                  <li>✅ <span>Remembered exact page &amp; scroll position per book</span></li>
+                  <li>✅ <span>Zen Mode hides toolbars until you hover</span></li>
+                  <li>✅ <span>Split View lets you compare two documents side by side</span></li>
+                </ul>
+              </div>
+              <div class="spotlight-photo">
+                <span class="tape is-mint"></span>
+                <img src="./assets/shot-page-layout-dark.jpg" alt="Page Layout menu showing Scroll, Single Page, 2-Page Spread, and Book View" />
+                <div class="polaroid-caption">Calm layouts tuned for long sessions.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 Natural Book View (USER UPLOADED!) -->
+          <div class="sheet sheet-white reveal">
+            <span class="tape is-pink"></span>
+            <div class="spotlight-grid is-reversed">
+              <div class="spotlight-copy">
+                <span class="kicker">04 · NATURAL BOOK VIEW</span>
+                <h2>Turn pages like a <span class="hi rose">real hardcover.</span></h2>
+                <p>Experience illustrated books, history timelines, and novels as tactile two-page spreads complete with a soft center spine shadow and realistic curling page turns.</p>
+                <ul class="checklist">
+                  <li>✅ <span>Silky left &amp; right page-turn curl animation</span></li>
+                  <li>✅ <span>Optional front cover page mode for authentic spreads</span></li>
+                  <li>✅ <span>True full-screen reading with zero scrollbars</span></li>
+                </ul>
+              </div>
+              <div class="spotlight-photo">
+                <span class="tape is-tilt-r"></span>
+                <img src="./assets/shot-book-view.jpg" alt="Natural Book View curling page turn in Reading Realm" />
+                <div class="polaroid-caption">A real book, right on your screen.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05 Signature Annotations Notebook -->
+          <div class="sheet sheet-white reveal" id="annotations">
+            <span class="tape is-mint"></span>
+            <div class="spotlight-grid">
+              <div class="spotlight-copy">
+                <span class="kicker">05 · ANNOTATIONS AT ONE PLACE</span>
+                <h2>Your notes, styled like a <span class="hi yellow">real desk pad.</span></h2>
+                <p>Stop hunting through five different PDFs before an exam. Reading Realm turns every highlight—even existing embedded PDF annotations—into taped 3×5 index cards you can search, share, and print.</p>
+                <ul class="checklist">
+                  <li>✅ <span><span class="hi mint">Highlights + Margin notes</span> tucked together cleanly</span></li>
+                  <li>✅ <span>Click any card to jump right to that exact page</span></li>
+                  <li>✅ <span>Download any card as a crisp <strong>light-mode PNG</strong></span></li>
+                  <li>✅ <span><strong>Export PDF</strong> in the exact Looseleaf notebook UI</span></li>
+                </ul>
+              </div>
+              <div class="spotlight-photo">
+                <span class="tape is-tilt-r"></span>
+                <img src="./assets/shot-annotations.png" alt="Reading Realm Looseleaf Annotations Notebook screenshot" />
+                <div class="polaroid-caption">Every highlight, one calm desk.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 06 Complete Annotation Panel (USER UPLOADED!) -->
+          <div class="sheet sheet-white reveal">
+            <span class="tape is-blue"></span>
+            <div class="spotlight-grid is-reversed">
+              <div class="spotlight-copy">
+                <span class="kicker">06 · ANNOTATION PANEL</span>
+                <h2>Highlight, note, define &amp; draw <span class="hi lilac">in one tap.</span></h2>
+                <p>Select any passage to open the floating toolkit right beside your text. Switch effortlessly between multi-color highlights, notes, dictionary lookup, quote export, freehand Pen, and Text annotations.</p>
+                <ul class="checklist">
+                  <li>✅ <span>5 highlight color families + inline margin notes</span></li>
+                  <li>✅ <span>Instant <strong>Define</strong> via Dictionary &amp; Wikipedia Encyclopedia</span></li>
+                  <li>✅ <span>One-click <strong>Quote Card PNG</strong> export &amp; copy</span></li>
+                  <li>✅ <span>Built-in <strong>Pen tool</strong> &amp; resizable <strong>Text tool</strong></span></li>
+                </ul>
+              </div>
+              <div class="spotlight-photo">
+                <span class="tape is-pink"></span>
+                <img src="./assets/shot-annotation-panel.jpg" alt="Reading Realm floating annotation panel with highlights, Add Note, Define, and Quote export" />
+                <div class="polaroid-caption">Everything you need while studying.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 07 Ultra-Light Tauri App -->
+          <div class="sheet sheet-white reveal">
+            <span class="tape"></span>
+            <div class="spotlight-grid">
+              <div class="spotlight-copy">
+                <span class="kicker">07 · ULTRA-LIGHT DESKTOP APP</span>
+                <h2>Feather-weight <span class="hi sky">Rust &amp; Tauri</span> core.</h2>
+                <p>Forget bloated 300 MB PDF apps that eat your RAM. Reading Realm runs natively via Tauri for a tiny installer, fast cold start, and smooth multi-file reading—plus a zero-install Chrome extension.</p>
+                <ul class="checklist">
+                  <li>✅ <span>Small Windows, macOS &amp; Linux native installers</span></li>
+                  <li>✅ <span>Custom file-manager icons for PDF, EPUB, DOCX &amp; PPTX</span></li>
+                  <li>✅ <span>Low memory footprint even with many tabs open</span></li>
+                </ul>
+              </div>
+              <div class="spotlight-photo">
+                <span class="tape is-blue"></span>
+                <img src="./assets/shot-shortcuts.png" alt="Keyboard Shortcuts Guide modal inside Reading Realm" />
+                <div class="polaroid-caption">Fast launch, instant Ctrl+/ shortcuts.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 08 Chrome UI & Material You Themes -->
+          <div class="sheet sheet-white reveal">
+            <span class="tape is-mint"></span>
+            <div class="spotlight-grid is-reversed">
+              <div class="spotlight-copy">
+                <span class="kicker">08 · FAMILIAR CHROME UX</span>
+                <h2>Tabs &amp; themes that <span class="hi mint">feel like home.</span></h2>
+                <p>No learning curve. Reorder tabs by dragging, pin your favorites, use keyboard shortcuts (<strong>Ctrl+W</strong>, <strong>Ctrl+Shift+T</strong>, <strong>Ctrl+/</strong>), and match your mood with Google Material You Light &amp; Dark palettes.</p>
+                <ul class="checklist">
+                  <li>✅ <span>Continuous active-tab color flowing into the reader header</span></li>
+                  <li>✅ <span>15 Material You presets + custom eyedropper color</span></li>
+                  <li>✅ <span>Drag one tab onto another to open instant Split View</span></li>
+                </ul>
+              </div>
+              <div class="spotlight-photo">
+                <span class="tape"></span>
+                <img src="./assets/shot-theme-picker.png" alt="Material You theme picker with Light/Dark/Device and 15 swatches" />
+                <div class="polaroid-caption">Muscle-memory tabs with personal color.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 09 Favorite Bookshelves -->
+          <div class="sheet sheet-white reveal">
+            <span class="tape is-pink"></span>
+            <div class="spotlight-grid">
+              <div class="spotlight-copy">
+                <span class="kicker">09 · FAVORITE BOOKSHELVES</span>
+                <h2>Keep every read on <span class="hi yellow">warm wooden shelves.</span></h2>
+                <p>Curate your personal library into custom shelves, jump right back into Recents, or link live local folders so any new PDF you drop in appears automatically.</p>
+                <ul class="checklist">
+                  <li>✅ <span>Live folder-linked shelves that reflect disk changes</span></li>
+                  <li>✅ <span>Classic wooden shelf planks, grid &amp; list views</span></li>
+                  <li>✅ <span>Zoom slider, instant search &amp; reading progress bars</span></li>
+                </ul>
+              </div>
+              <div class="spotlight-photo">
+                <span class="tape is-mint"></span>
+                <img src="./assets/shot-library-dark.png" alt="Dark Mode wooden bookshelves in Reading Realm" />
+                <div class="polaroid-caption">Cozy wooden shelves, day or night.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden Features Teaser -->
+        <div class="secret-teaser reveal">
+          <span class="tape is-blue"></span>
+          <span class="secret-float sf-1" aria-hidden="true">🗝️</span>
+          <span class="secret-float sf-2" aria-hidden="true">🔐</span>
+          <span class="secret-float sf-3" aria-hidden="true">🔍</span>
+          <span class="secret-float sf-4" aria-hidden="true">🤫</span>
+          <span class="secret-float sf-5" aria-hidden="true">✨</span>
+          <span class="secret-float sf-6" aria-hidden="true">🧭</span>
+          <span class="kicker">SHH · KEEP EXPLORING</span>
+          <p>There are a lot more <span class="hi lilac">hidden features</span> waiting to be explored in the app.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads on Sticky Notes with OS Icons -->
+    <section id="downloads">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">EVERYWHERE YOU READ</span>
+          <h2>Pick your <span class="hi rose">favorite desk</span></h2>
+          <p>Download free and try every Pro feature for 7 active days—no account or card needed.</p>
+        </div>
+
+        <div class="dl-grid">
+          <a class="dl-note b reveal stagger-1" style="--tilt:-1deg;" href="https://github.com/Prasad-wOw/anywhere-door/releases" target="_blank" rel="noopener">
+            <span class="tape"></span>
+            <div class="dl-head">
+              <svg class="dl-os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M2 3.5L10.5 2.3V11.2H2V3.5ZM11.7 2.1L22 0.7V11.2H11.7V2.1ZM2 12.4H10.5V21.3L2 20.1V12.4ZM11.7 12.4H22V22.9L11.7 21.5V12.4Z"/>
+              </svg>
+              <strong>Windows</strong>
+            </div>
+            <p>Tiny Tauri installer with custom file icons &amp; default-app setup for PDF, EPUB, DOCX, and PPTX.</p>
+            <span class="btn btn-primary btn-sm">Download .exe</span>
+          </a>
+
+          <a class="dl-note y reveal stagger-2" style="--tilt:0.9deg;" href="https://github.com/Prasad-wOw/anywhere-door/releases" target="_blank" rel="noopener">
+            <span class="tape is-blue"></span>
+            <div class="dl-head">
+              <svg class="dl-os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.4 12.6C16.4 10.1 18.4 8.8 18.5 8.7C17.3 7 15.5 6.8 14.9 6.7C13.4 6.5 11.9 7.6 11.1 7.6C10.3 7.6 9.1 6.7 7.8 6.7C6.1 6.7 4.5 7.7 3.6 9.2C1.8 12.2 3.1 16.7 4.9 19.2C5.8 20.4 6.8 21.8 8.2 21.7C9.5 21.6 10 20.9 11.6 20.9C13.2 20.9 13.7 21.7 15.1 21.7C16.5 21.7 17.4 20.5 18.2 19.2C19.2 17.8 19.6 16.4 19.6 16.3C19.6 16.3 16.4 15.1 16.4 12.6ZM14 5C14.7 4.1 15.2 2.9 15.1 1.7C14 1.7 12.7 2.4 11.9 3.3C11.2 4.1 10.6 5.3 10.8 6.5C12 6.6 13.2 5.9 14 5Z"/>
+              </svg>
+              <strong>macOS</strong>
+            </div>
+            <p>Universal Apple Silicon &amp; Intel build with silky-smooth trackpad zoom and tabs.</p>
+            <span class="btn btn-ghost btn-sm">Download .dmg</span>
+          </a>
+
+          <a class="dl-note g reveal stagger-3" style="--tilt:-0.6deg;" href="https://github.com/Prasad-wOw/anywhere-door/releases" target="_blank" rel="noopener">
+            <span class="tape is-pink"></span>
+            <div class="dl-head">
+              <svg class="dl-os-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.5C9.5 2.5 8 4.4 8 7.2C8 9.2 7.2 11 6 12.8C4.8 14.6 4.7 17.4 6.2 18.8C7.1 19.7 8.4 20 9.4 20.6C10.1 21.1 10.9 21.5 12 21.5C13.1 21.5 13.9 21.1 14.6 20.6C15.6 20 16.9 19.7 17.8 18.8C19.3 17.4 19.2 14.6 18 12.8C16.8 11 16 9.2 16 7.2C16 4.4 14.5 2.5 12 2.5Z"/>
+                <circle cx="10" cy="7.5" r="0.9" fill="currentColor" stroke="none"/>
+                <circle cx="14" cy="7.5" r="0.9" fill="currentColor" stroke="none"/>
+                <path d="M10.4 9.6C11.1 10.3 12.9 10.3 13.6 9.6"/>
+              </svg>
+              <strong>Linux</strong>
+            </div>
+            <p>Lightweight AppImage and .deb packages built straight from our Rust &amp; Tauri core.</p>
+            <span class="btn btn-ghost btn-sm">Get AppImage</span>
+          </a>
+
+          <a class="dl-note p reveal stagger-4" style="--tilt:1.1deg;" href="https://github.com/Prasad-wOw/anywhere-door/releases" target="_blank" rel="noopener">
+            <span class="tape is-mint"></span>
+            <div class="dl-head">
+              <svg class="dl-os-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5"/>
+                <circle cx="12" cy="12" r="3.6"/>
+                <path d="M12 8.4H21.1"/>
+                <path d="M8.9 13.8L4.3 5.9"/>
+                <path d="M15.1 13.8L10.5 21.4"/>
+              </svg>
+              <strong>Chrome</strong>
+            </div>
+            <p>Zero-install browser extension with tabs, Material You themes, and Looseleaf notes.</p>
+            <span class="btn btn-ghost btn-sm">Get Extension</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="wrap">
+        <div class="sheet reveal">
+          <div class="binder-clip" aria-hidden="true">
+            <svg viewBox="0 0 88 46" fill="none">
+              <path d="M31 19C26 5 35 2 44 2C53 2 62 5 57 19" stroke="#4a4640" stroke-width="3.2" stroke-linecap="round"/>
+              <rect x="12" y="18" width="64" height="25" rx="4" fill="#262320" stroke="#141210" stroke-width="2"/>
+              <path d="M14 40H74" stroke="#110f0d" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="section-head">
+            <span class="kicker">SIMPLE PRICING</span>
+            <h2>Pay once. <span class="hi lilac">Read forever.</span></h2>
+            <p>No monthly subscriptions just to read your own books. Start with 7 active days of full Pro free.</p>
+          </div>
+
+          <div class="pricing-grid">
+            <div class="price-card">
+              <span class="tape"></span>
+              <span class="price-tag">Free Forever</span>
+              <div class="price-amount">$0 <small>Core reading stays free</small></div>
+              <ul class="price-list">
+                <li>PDF, EPUB, DOCX &amp; PPTX reader</li>
+                <li>Scroll, Single Page &amp; 2-Page Spread</li>
+                <li>Chrome tabs, pin tabs &amp; Split View</li>
+                <li>Up to 3 custom bookshelves</li>
+                <li>Highlights, notes, Pen &amp; Text tools</li>
+                <li>Light &amp; Dark Material You themes</li>
+              </ul>
+              <a class="btn btn-ghost" href="#downloads">Start Free</a>
+            </div>
+
+            <div class="price-card is-pro">
+              <span class="tape is-mint"></span>
+              <span class="sticky-flag amber"></span>
+              <span class="price-tag">Pro · One-Time</span>
+              <div class="price-amount">$19 <small>or ₹399 once in India · up to 3 devices</small></div>
+              <ul class="price-list">
+                <li>Everything in Free Forever</li>
+                <li><strong>Unlimited bookshelves</strong> &amp; live folders</li>
+                <li><strong>Book View</strong> with real page turns</li>
+                <li><strong>Define</strong> (Dictionary &amp; Encyclopedia)</li>
+                <li><strong>Export PDF</strong> in Looseleaf format</li>
+                <li>One key unlocks Chrome &amp; Desktop</li>
+              </ul>
+              <a class="btn btn-primary" href="#downloads">Get Pro After Trial →</a>
+            </div>
+          </div>
+
+          <p class="pay-note">
+            Checkout powered by <strong>Dodo Payments</strong> · Cards, Google Pay &amp; Indian UPI (PhonePe / GPay / Paytm) · 14-day money-back guarantee.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-sheet">
+        <span>© 2026 <strong>Reading Realm</strong> · Crafted for calm, focused reading.</span>
+        <div class="footer-links">
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./refund.html">Refund Policy</a>
+          <a href="https://github.com/Prasad-wOw/anywhere-door" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Paste your YouTube watch URL here once uploaded (e.g. "https://www.youtube.com/watch?v=YOUR_ID")
+    const YOUTUBE_WALKTHROUGH_URL = '';
+
+    function toEmbedUrl(url) {
+      if (!url) return '';
+      try {
+        const u = new URL(url);
+        if (u.hostname.includes('youtu.be')) {
+          return 'https://www.youtube.com/embed/' + u.pathname.replace('/', '') + '?rel=0';
+        }
+        const v = u.searchParams.get('v');
+        if (v) return 'https://www.youtube.com/embed/' + v + '?rel=0';
+        if (u.pathname.includes('/embed/')) return url;
+      } catch (e) {}
+      return '';
+    }
+
+    const navYtLink = document.getElementById('nav-yt-link');
+    const walkthroughTab = document.getElementById('tab-walkthrough');
+    const walkthroughPanel = document.getElementById('walkthrough-panel');
+    const embedUrl = toEmbedUrl(YOUTUBE_WALKTHROUGH_URL);
+
+    if (embedUrl && walkthroughPanel) {
+      walkthroughPanel.innerHTML =
+        '<iframe src="' + embedUrl + '" title="Reading Realm Walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    }
+    if (navYtLink) {
+      if (YOUTUBE_WALKTHROUGH_URL) {
+        navYtLink.href = YOUTUBE_WALKTHROUGH_URL;
+        navYtLink.target = '_blank';
+        navYtLink.rel = 'noopener';
+      } else {
+        navYtLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          walkthroughTab?.click();
+          document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+    }
+
+    // Animated screenshot + Walkthrough index-divider tabs
+    const stageImg = document.getElementById('stage-img');
+    const tabs = document.querySelectorAll('.index-tab');
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('active')) return;
+        tabs.forEach((t) => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        if (btn.getAttribute('data-walkthrough') === 'true') {
+          if (stageImg) stageImg.style.display = 'none';
+          walkthroughPanel?.classList.add('is-open');
+          return;
+        }
+
+        walkthroughPanel?.classList.remove('is-open');
+        if (stageImg) {
+          stageImg.style.display = 'block';
+          stageImg.classList.add('is-swapping');
+          window.setTimeout(() => {
+            stageImg.src = btn.getAttribute('data-src') || '';
+            stageImg.alt = btn.getAttribute('data-alt') || 'Reading Realm screenshot';
+            stageImg.onload = () => stageImg.classList.remove('is-swapping');
+            if (stageImg.complete) stageImg.classList.remove('is-swapping');
+          }, 170);
+        }
+      });
+    });
+
+    // Scroll reveal + animated highlighter swipes
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Reading-progress ribbon along sticky header
+    const bar = document.getElementById('nav-progress');
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!bar) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = pct + '%';
+      },
+      { passive: true }
+    );
+  </script>
+</body>
+</html>
