@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thank You — Reading Realm Pro</title>
+  <meta name="description" content="Thank you for upgrading to Reading Realm Pro! Follow these quick steps to copy your license key from email and activate Pro inside the app." />
+  <link rel="icon" href="./assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .ty-wrap {
+      padding: 56px 0 84px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .ty-sheet {
+      position: relative;
+      width: min(740px, 100%);
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 33px,
+          rgba(156, 184, 218, 0.34) 33px,
+          rgba(156, 184, 218, 0.34) 34px
+        ),
+        var(--pad);
+      border-radius: 8px 12px 10px 8px;
+      padding: 54px 44px 46px;
+      box-shadow: var(--shadow-sheet);
+      border: 1px solid rgba(42, 36, 32, 0.14);
+      transform: rotate(-0.35deg);
+      animation: tySheetIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes tySheetIn {
+      from { opacity: 0; transform: translateY(18px) rotate(-1.2deg); }
+      to { opacity: 1; transform: translateY(0) rotate(-0.35deg); }
+    }
+
+    /* Binder clip at top */
+    .ty-clip {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 28px;
+      background: #2f2a26;
+      border-radius: 5px 5px 3px 3px;
+      box-shadow: 0 4px 10px rgba(42, 36, 32, 0.3);
+    }
+
+    .ty-clip::before {
+      content: '';
+      position: absolute;
+      top: -16px;
+      left: 14px;
+      width: 40px;
+      height: 22px;
+      border: 3px solid #6a635c;
+      border-bottom: none;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .ty-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-you);
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ty-kicker .ty-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--hi-mint);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .ty-title {
+      font-family: var(--font-script);
+      font-size: clamp(2.35rem, 5.2vw, 3.45rem);
+      line-height: 1.06;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .ty-lead {
+      font-size: 20px;
+      line-height: 1.48;
+      color: var(--ink-soft);
+      margin: 0 0 26px;
+    }
+
+    /* Optional auto-captured license key card if Dodo passes ?license_key=... */
+    .ty-key-card {
+      display: none;
+      background: var(--sticky-yellow);
+      border: 1.5px dashed rgba(42, 36, 32, 0.3);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 0 0 26px;
+      box-shadow: var(--shadow-sticky);
+    }
+
+    .ty-key-card.is-shown {
+      display: block;
+    }
+
+    .ty-key-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    .ty-key-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .ty-key-value {
+      flex: 1 1 240px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(42, 36, 32, 0.18);
+      border-radius: 6px;
+      padding: 10px 12px;
+      color: var(--ink);
+      word-break: break-all;
+    }
+
+    /* Mail CTA box */
+    .ty-mail-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 28px;
+      padding: 16px 18px;
+      background: var(--card);
+      border: 1.5px solid rgba(42, 36, 32, 0.14);
+      border-radius: 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .ty-mail-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-hand);
+      font-size: 19px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(42, 36, 32, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    }
+
+    .ty-mail-btn:hover {
+      background: var(--ink-you);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(42, 36, 32, 0.22);
+    }
+
+    .ty-mail-alt {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      color: var(--pencil);
+    }
+
+    .ty-mail-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(42, 36, 32, 0.2);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--ink);
+      font-size: 14px;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .ty-mail-chip:hover {
+      background: var(--hi-sky);
+      transform: translateY(-1px);
+    }
+
+    /* Steps */
+    .ty-steps {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .ty-step {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 14px;
+      align-items: start;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(42, 36, 32, 0.12);
+      border-left: 4px solid var(--ink-you);
+      border-radius: 6px 10px 10px 6px;
+      padding: 14px 16px;
+    }
+
+    .ty-step:nth-child(2) { border-left-color: var(--marker); }
+    .ty-step:nth-child(3) { border-left-color: #3f8a57; }
+
+    .ty-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--pad);
+      border: 2px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-script);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .ty-step strong {
+      display: block;
+      font-size: 20px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .ty-step p {
+      margin: 0;
+      font-size: 16.5px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .ty-inline-crown {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: -3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: rgba(42, 36, 32, 0.08);
+      border: 1px solid rgba(42, 36, 32, 0.15);
+      margin: 0 2px;
+    }
+
+    .ty-note {
+      background: var(--sticky-green);
+      border-radius: 4px 10px 6px 8px;
+      padding: 12px 16px;
+      font-size: 15.5px;
+      color: var(--ink);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 26px;
+      transform: rotate(0.4deg);
+    }
+
+    .ty-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(42, 36, 32, 0.22);
+      font-size: 15.5px;
+      color: var(--pencil);
+    }
+
+    .ty-footer-actions a.ty-link {
+      color: var(--ink-you);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+      .ty-sheet {
+        padding: 46px 22px 32px;
+        transform: none;
+      }
+      .ty-mail-box {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .ty-mail-btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/icon-128.png" alt="Reading Realm logo" />
+        <span class="brand-name">Reading Realm</span>
+      </a>
+      <div class="nav-cta">
+        <a class="btn btn-ghost btn-sm" href="./index.html">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap ty-wrap">
+    <article class="ty-sheet">
+      <div class="ty-clip" aria-hidden="true"></div>
+
+      <div class="ty-kicker">
+        <span class="ty-badge">✓</span>
+        <span>Payment received · Reading Realm Pro</span>
+      </div>
+
+      <h1 class="ty-title">
+        Thank you for going <span class="hi yellow is-drawn">Pro!</span>
+      </h1>
+
+      <p class="ty-lead">
+        You’re <span class="hi mint is-drawn">just one step away</span> from unlocking Unlimited Bookshelves, Book View, Dictionary &amp; Encyclopedia Define, and PDF Annotation Exports on up to 3 devices.
+      </p>
+
+      <!-- Auto-shown only if Dodo Payments passes ?license_key=... in the return URL -->
+      <div class="ty-key-card" id="ty-key-card">
+        <div class="ty-key-label">Your License Key</div>
+        <div class="ty-key-row">
+          <code class="ty-key-value" id="ty-key-value"></code>
+          <button type="button" class="btn btn-primary btn-sm" id="ty-copy-btn">Copy Key</button>
+        </div>
+      </div>
+
+      <div class="ty-mail-box">
+        <a class="ty-mail-btn" href="https://mail.google.com/" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>Go to Mail</span>
+        </a>
+        <div class="ty-mail-alt">
+          <span>or open:</span>
+          <a class="ty-mail-chip" href="https://outlook.live.com/mail/" target="_blank" rel="noopener">Outlook</a>
+          <a class="ty-mail-chip" href="https://mail.yahoo.com/" target="_blank" rel="noopener">Yahoo Mail</a>
+          <a class="ty-mail-chip" href="mailto:">Mail App</a>
+        </div>
+      </div>
+
+      <ol class="ty-steps">
+        <li class="ty-step">
+          <span class="ty-num">1</span>
+          <div>
+            <strong>Go to your email inbox</strong>
+            <p>Look for the receipt email from <strong>Dodo Payments / Reading Realm</strong> sent to the email address you used at checkout.</p>
+          </div>
+        </li>
+        <li class="ty-step">
+          <span class="ty-num">2</span>
+          <div>
+            <strong>Copy your license key</strong>
+            <p>Highlight and copy the full license key included inside your purchase email.</p>
+          </div>
+        </li>
+        <li class="ty-step">
+          <span class="ty-num">3</span>
+          <div>
+            <strong>Paste it into Reading Realm to activate</strong>
+            <p>
+              Open Reading Realm, click the
+              <span class="ty-inline-crown" title="Crown icon in tab bar">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2a2420" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/>
+                  <path d="M5 21h14"/>
+                </svg>
+              </span>
+              <strong>Crown icon</strong> in the top tab bar, paste your key under <em>Already purchased? Enter license key</em>, and press <strong>Activate</strong>.
+            </p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="ty-note">
+        <strong>Can’t find the email?</strong> Wait a minute or two and check your <em>Spam</em>, <em>Junk</em>, or <em>Promotions</em> folder. You can also search for <code>Dodo Payments</code> or <code>Reading Realm</code>.
+      </div>
+
+      <div class="ty-footer-actions">
+        <span>Need to install the app first? <a class="ty-link" href="./index.html#downloads">Download Reading Realm</a></span>
+        <a class="ty-link" href="https://github.com/Prasad-wOw/anywhere-door/issues" target="_blank" rel="noopener">Need help? Contact support</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Reading Realm</span>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./refund.html">Refund Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const key = params.get('license_key') || params.get('licenseKey') || '';
+      if (key.trim()) {
+        const card = document.getElementById('ty-key-card');
+        const valueEl = document.getElementById('ty-key-value');
+        const copyBtn = document.getElementById('ty-copy-btn');
+        valueEl.textContent = key.trim();
+        card.classList.add('is-shown');
+        copyBtn.addEventListener('click', function () {
+          navigator.clipboard?.writeText(key.trim()).then(function () {
+            const prev = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(function () { copyBtn.textContent = prev; }, 1800);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
