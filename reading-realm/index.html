@@ -129,7 +129,10 @@
           <!-- Index-Divider Screenshot Showcase (6 tabs incl. Walkthrough) -->
           <div class="showcase" id="showcase">
             <div class="index-tabs" role="tablist" aria-label="Reading Realm screenshots">
-              <button type="button" role="tab" aria-selected="true" class="index-tab active" data-src="./assets/shot-library.png" data-alt="Reading Realm Favorite Bookshelves">
+              <button type="button" role="tab" aria-selected="true" class="index-tab active" data-walkthrough="true" id="tab-walkthrough">
+                ▶ Walkthrough
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="index-tab" data-src="./assets/shot-library.png" data-alt="Reading Realm Favorite Bookshelves">
                 Favorite Bookshelves
               </button>
               <button type="button" role="tab" aria-selected="false" class="index-tab" data-src="./assets/shot-book-view.jpg" data-alt="Reading Realm Book View page turn in action">
@@ -144,14 +147,11 @@
               <button type="button" role="tab" aria-selected="false" class="index-tab" data-src="./assets/shot-annotations.png" data-alt="Reading Realm Looseleaf Annotations Notebook">
                 Annotations Notebook
               </button>
-              <button type="button" role="tab" aria-selected="false" class="index-tab" data-walkthrough="true" id="tab-walkthrough">
-                ▶ Walkthrough
-              </button>
             </div>
             <div class="shot-frame">
               <div class="shot-frame-inner">
-                <img id="stage-img" src="./assets/shot-library.png" alt="Reading Realm Favorite Bookshelves" />
-                <div id="walkthrough-panel" class="walkthrough-panel" aria-live="polite">
+                <img id="stage-img" src="./assets/shot-library.png" alt="Reading Realm Favorite Bookshelves" style="display:none;" />
+                <div id="walkthrough-panel" class="walkthrough-panel is-open" aria-live="polite">
                   <div class="walkthrough-placeholder">
                     <div class="walkthrough-play" aria-hidden="true">
                       <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
@@ -663,7 +663,7 @@
 
   <script>
     // Paste your YouTube watch URL here once uploaded (e.g. "https://www.youtube.com/watch?v=YOUR_ID")
-    const YOUTUBE_WALKTHROUGH_URL = '';
+    const YOUTUBE_WALKTHROUGH_URL = 'https://youtu.be/P9KKxgR_sEo?si=e6mYqMaYR7296mXp';
 
     function toEmbedUrl(url) {
       if (!url) return '';
